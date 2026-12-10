@@ -1,0 +1,9 @@
+torch
+transformers
+datasets
+sacrebleu
+sentencepiece
+accelerate
+tqdm
+anthropic
+openai
