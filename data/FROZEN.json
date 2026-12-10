@@ -1,0 +1,13 @@
+{
+  "frozen_at": "2026-12-10T16:10:59+00:00",
+  "seed": 42,
+  "n_test": 500,
+  "n_dev": 50,
+  "languages": [
+    "nld_Latn",
+    "tur_Latn",
+    "eng_Latn"
+  ],
+  "source": "openlanguagedata/flores_plus (devtest / dev)",
+  "test_sha256": "eeb5ce6828fd59c1d9b8a83329f262bfbaa4640f82480dd1b197a69258fd6b2f"
+}
