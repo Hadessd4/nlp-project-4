@@ -13,6 +13,7 @@ Examples:
 """
 import argparse
 import json
+import os
 import random
 import re
 import time
@@ -35,8 +36,10 @@ Translation B ({tgt_name}):
 Which translation is better? Judge meaning accuracy first (omissions, additions, wrong names,
 wrong numbers), then fluency and naturalness in {tgt_name}. Do not prefer a translation because
 of its position or length.
-Answer with JSON only, no other text:
-{{"choice": "A" or "B" or "tie" or "review", "reason": "<one short sentence>"}}
+"""
+
+JSON_INSTRUCTIONS = """Answer with JSON only, no other text:
+{"choice": "A" or "B" or "tie" or "review", "reason": "<one short sentence>"}
 Use "tie" if they are equally good. Use "review" if you are not confident and a human
 bilingual reviewer should check."""
 
@@ -45,7 +48,56 @@ def other(x):
     return "pivot" if x == "direct" else "direct"
 
 
+def build_jev_judge(model, base_url):
+    import httpx
+
+    key = os.environ.get("TYPESAFE_API_KEY", "").strip()
+    if not key:
+        raise SystemExit("Set TYPESAFE_API_KEY to your TypeSafe API key first.")
+
+    endpoint = f"{(base_url or 'https://api.typesafe.ai').rstrip('/')}/v1/systemone"
+    client = httpx.Client(
+        headers={"Authorization": f"Bearer {key}"},
+        timeout=60,
+    )
+    criteria = {
+        "A": "Translation A is better",
+        "B": "Translation B is better",
+        "tie": "Both translations are equally good",
+        "review": "Not confident enough to decide; ask a bilingual reviewer",
+    }
+
+    def call(prompt):
+        payload = {
+            "model": model,
+            "state": prompt,
+            "questions": {
+                "translation": {
+                    "type": "choice",
+                    "instructions": "Apply the translation evaluation criteria in the state.",
+                    "criteria": criteria,
+                },
+            },
+        }
+        response = client.post(endpoint, json=payload)
+        if 400 <= response.status_code < 500 and response.status_code != 429:
+            detail = response.text.replace(key, "[hidden]")[:500].strip()
+            raise SystemExit(f"Jev API returned HTTP {response.status_code}: {detail}")
+        response.raise_for_status()
+        answer = response.json()["answers"]["translation"]
+        choice = answer["choice"]
+        if choice not in criteria:
+            raise ValueError(f"Unexpected TypeSafe choice: {choice!r}")
+        confidence = answer.get("confidence")
+        reason = "" if confidence is None else f"Jev confidence: {confidence}"
+        return json.dumps({"choice": choice, "reason": reason})
+
+    return call
+
+
 def build_judge(backend, model, base_url):
+    if backend == "jev":
+        return build_jev_judge(model, base_url)
     if backend == "mock":
         rng = random.Random(0)
         return lambda prompt: json.dumps(
@@ -128,6 +180,8 @@ def run(src, tgt, backend, model, base_url, limit, name):
             prompt = PROMPT.format(src_name=lang_name(src), tgt_name=lang_name(tgt),
                                    src=direct[i]["src"], ref_block=ref_block,
                                    a=hyp[a_sys][i], b=hyp[other(a_sys)][i])
+            if backend != "jev":
+                prompt += JSON_INSTRUCTIONS
             choice, reason, err = parse(call_with_retry(judge, prompt))
             append_jsonl({"id": i, "round": rnd, "choice": choice, "reason": reason,
                           "parse_error": err}, path)
@@ -144,7 +198,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--src", default=SRC)
     p.add_argument("--tgt", default=TGT)
-    p.add_argument("--backend", required=True, choices=["anthropic", "openai", "mock"])
+    p.add_argument("--backend", required=True, choices=["anthropic", "openai", "jev", "mock"])
     p.add_argument("--model", default=None)
     p.add_argument("--base_url", default=None)
     p.add_argument("--limit", type=int, default=300)

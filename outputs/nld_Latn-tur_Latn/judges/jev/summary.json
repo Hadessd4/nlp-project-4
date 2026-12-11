@@ -1,0 +1,26 @@
+{
+  "judge": "jev",
+  "direction": "nld_Latn->tur_Latn",
+  "n": 300,
+  "final_counts": {
+    "pivot": 113,
+    "review": 104,
+    "direct": 70,
+    "tie": 13
+  },
+  "round1_counts": {
+    "pivot": 164,
+    "direct": 116,
+    "tie": 20
+  },
+  "round3_counts": {
+    "pivot": 167,
+    "direct": 112,
+    "tie": 21
+  },
+  "round1_round2_agreement": 0.653,
+  "A_pick_rate_round1": 0.367,
+  "A_pick_rate_round2": 0.343,
+  "r3_conflicts": 16,
+  "needs_human": 120
+}
