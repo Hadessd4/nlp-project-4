@@ -1,0 +1,14 @@
+{
+  "direction": "nld_Latn->tur_Latn",
+  "direct": {
+    "bleu": 12.99,
+    "chrf": 45.52,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0"
+  },
+  "pivot": {
+    "bleu": 14.63,
+    "chrf": 47.64,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0"
+  },
+  "p_direct_bleu_better_than_pivot": 0.0
+}
