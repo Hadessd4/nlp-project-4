@@ -1,0 +1,26 @@
+{
+  "judge": "llm_baseline",
+  "direction": "nld_Latn->tur_Latn",
+  "n": 300,
+  "final_counts": {
+    "pivot": 89,
+    "review": 121,
+    "direct": 84,
+    "tie": 6
+  },
+  "round1_counts": {
+    "pivot": 148,
+    "direct": 136,
+    "review": 10,
+    "tie": 6
+  },
+  "round3_counts": {
+    "pivot": 150,
+    "direct": 150
+  },
+  "round1_round2_agreement": 0.6,
+  "A_pick_rate_round1": 0.567,
+  "A_pick_rate_round2": 0.567,
+  "r3_conflicts": 34,
+  "needs_human": 155
+}

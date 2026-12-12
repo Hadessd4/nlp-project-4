@@ -1,0 +1,8 @@
+{
+  "judges": [
+    "llm_baseline",
+    "jev"
+  ],
+  "n_compared": 124,
+  "cohens_kappa": 0.747
+}
