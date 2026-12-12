@@ -2,25 +2,25 @@
   "direction": "nld_Latn->tur_Latn",
   "judge": "jev",
   "n_labelled_by_human": 100,
-  "judge_said_review_skipped": 35,
-  "n_compared": 65,
-  "raw_agreement": 0.554,
-  "cohens_kappa": 0.194,
+  "judge_said_review_skipped": 34,
+  "n_compared": 66,
+  "raw_agreement": 0.636,
+  "cohens_kappa": 0.32,
   "confusion": {
     "human_direct": {
-      "judge_direct": 14,
-      "judge_pivot": 12,
+      "judge_direct": 13,
+      "judge_pivot": 11,
       "judge_tie": 0
     },
     "human_pivot": {
-      "judge_direct": 11,
-      "judge_pivot": 21,
+      "judge_direct": 9,
+      "judge_pivot": 27,
       "judge_tie": 0
     },
     "human_tie": {
-      "judge_direct": 3,
-      "judge_pivot": 3,
-      "judge_tie": 1
+      "judge_direct": 2,
+      "judge_pivot": 2,
+      "judge_tie": 2
     }
   }
 }
