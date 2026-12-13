@@ -1,0 +1,12 @@
+Name: Melike Mete
+GitHub: melikemetee
+Role:LLM Judge & Jev Bonus Evaluation
+- Evaluated 300 Dutch-to-Turkish translation pairs using Qwen 2.5 7B locally through Ollama.
+- Conducted a three-round evaluation consisting of blind A/B comparison, swapped A/B comparison, and reference-revealed evaluation.
+- Analyzed position bias, judgment consistency, and conflicts requiring human review.
+- Integrated Jev 1.13 through the OpenCode API by modifying judge.py.
+- Completed the Jev bonus evaluation using the same 300 translation pairs across all three rounds.
+- Calculated inter-judge agreement between Qwen and Jev using Cohen’s Kappa, achieving κ = 0.747 across 124 comparable samples.
+- Generated a blind human evaluation sheet containing 100 samples.
+- Prepared evaluation summaries, comparison results, and execution logs.
+- Submitted the implementation and evaluation results through
